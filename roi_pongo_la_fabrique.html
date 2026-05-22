@@ -1,0 +1,153 @@
+<style>
+h2{font-size:17px;font-weight:500;color:var(--color-text-primary);margin:0 0 1rem}
+h3{font-size:14px;font-weight:500;color:var(--color-text-primary);margin:0 0 .75rem}
+.section{margin-bottom:2rem}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem}
+.metric{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:1rem;text-align:center}
+.metric-num{font-size:22px;font-weight:500;color:var(--color-text-primary)}
+.metric-label{font-size:12px;color:var(--color-text-secondary);margin-top:4px;line-height:1.4}
+.badge{display:inline-block;font-size:11px;font-weight:500;padding:2px 8px;border-radius:var(--border-radius-md);margin-bottom:.6rem}
+.b-blue{background:#E6F1FB;color:#0C447C}
+.b-teal{background:#E1F5EE;color:#085041}
+.b-amber{background:#FAEEDA;color:#633806}
+.row{display:flex;align-items:baseline;justify-content:space-between;padding:6px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:13px}
+.row:last-child{border-bottom:none}
+.row-label{color:var(--color-text-secondary)}
+.row-val{font-weight:500;color:var(--color-text-primary)}
+.highlight{background:#E1F5EE;border-radius:var(--border-radius-md);padding:.75rem 1rem;margin-top:.75rem}
+.highlight-num{font-size:20px;font-weight:500;color:#085041}
+.highlight-label{font-size:12px;color:#0F6E56;margin-top:2px}
+.note{font-size:11px;color:var(--color-text-tertiary);font-style:italic;margin-top:.5rem;line-height:1.5}
+.divider{border:none;border-top:0.5px solid var(--color-border-tertiary);margin:1.5rem 0}
+.slider-row{display:flex;align-items:center;gap:12px;margin-bottom:1rem}
+.slider-row label{font-size:13px;color:var(--color-text-secondary);min-width:160px}
+.slider-row span{font-size:13px;font-weight:500;min-width:60px;text-align:right;color:var(--color-text-primary)}
+</style>
+
+<h2 style="sr-only">Simulateur ROI Hey Pongo pour La Fabrique</h2>
+
+<div style="padding:1rem 0">
+
+<div class="section">
+  <h2>Hypothèses de calcul</h2>
+  <p style="font-size:13px;color:var(--color-text-secondary);margin:0 0 1rem">Ajuste les curseurs selon ta présentation</p>
+
+  <div class="slider-row">
+    <label>Passages/jour (lun–ven)</label>
+    <input type="range" min="50" max="200" value="100" step="10" id="s-flux" style="flex:1">
+    <span id="o-flux">100</span>
+  </div>
+  <div class="slider-row">
+    <label>Taux d'enrôlement Pongo</label>
+    <input type="range" min="15" max="35" value="25" step="1" id="s-enrol" style="flex:1">
+    <span id="o-enrol">25%</span>
+  </div>
+  <div class="slider-row">
+    <label>Ticket moyen global</label>
+    <input type="range" min="10" max="22" value="15" step="1" id="s-ticket" style="flex:1">
+    <span id="o-ticket">15 €</span>
+  </div>
+  <div class="slider-row">
+    <label>Ventes additionnelles / client fidèle</label>
+    <input type="range" min="5" max="20" value="10" step="1" id="s-upsell" style="flex:1">
+    <span id="o-upsell">10%</span>
+  </div>
+</div>
+
+<hr class="divider">
+
+<div class="section">
+  <h2>Projection mensuelle</h2>
+  <div class="grid2">
+    <div class="card">
+      <span class="badge b-blue">Base clients captés</span>
+      <div class="row"><span class="row-label">Passages/mois (×22j)</span><span class="row-val" id="r-passages">2 200</span></div>
+      <div class="row"><span class="row-label">Clients enrôlés Pongo</span><span class="row-val" id="r-enroles">550</span></div>
+      <div class="row"><span class="row-label">CA de base mensuel</span><span class="row-val" id="r-ca-base">33 000 €</span></div>
+      <div class="highlight">
+        <div class="highlight-num" id="r-nouveaux-clients">+55 nouveaux contacts/mois</div>
+        <div class="highlight-label">base CRM La Fabrique constituée en 6 mois</div>
+      </div>
+    </div>
+    <div class="card">
+      <span class="badge b-teal">Impact fidélisation</span>
+      <div class="row"><span class="row-label">CA additionnel (upsell)</span><span class="row-val" id="r-upsell">+3 300 €</span></div>
+      <div class="row"><span class="row-label">CA campagne SMS (1×/mois)</span><span class="row-val" id="r-sms">+990 €</span></div>
+      <div class="row"><span class="row-label">Coût Pongo estimé</span><span class="row-val" style="color:#E24B4A">−175 €</span></div>
+      <div class="row"><span class="row-label">Coût SMS (300 envois)</span><span class="row-val" style="color:#E24B4A" id="r-cout-sms">−27 €</span></div>
+      <div class="highlight">
+        <div class="highlight-num" id="r-gain-net">+4 088 €</div>
+        <div class="highlight-label">gain net mensuel estimé</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<div class="section">
+  <h2>ROI synthèse</h2>
+  <div class="grid4">
+    <div class="metric">
+      <div class="metric-num" id="r-roi">×20</div>
+      <div class="metric-label">ROI estimé<br>(gain / coût Pongo)</div>
+    </div>
+    <div class="metric">
+      <div class="metric-num" id="r-crm-6m">3 300</div>
+      <div class="metric-label">contacts CRM<br>en 6 mois</div>
+    </div>
+    <div class="metric">
+      <div class="metric-num">×6</div>
+      <div class="metric-label">moins cher de fidéliser<br>qu'acquérir (benchmark)</div>
+    </div>
+    <div class="metric">
+      <div class="metric-num">10 nov.</div>
+      <div class="metric-label">pic d'activation :<br>anniversaire La Fabrique</div>
+    </div>
+  </div>
+  <p class="note">Hypothèses transparentes : flux estimé sur base d'un bar-café centre-ville toulousain, taux d'enrôlement moyen Hey Pongo (20–30%), ticket moyen fourni par l'annonceur. CA SMS calculé sur taux de conversion moyen 20% × panier. Ces projections sont indicatives — elles servent à cadrer l'ordre de grandeur. Un affinement est possible après démo Hey Pongo.</p>
+</div>
+
+</div>
+
+<script>
+function fmt(n){return Math.round(n).toLocaleString('fr-FR')}
+function update(){
+  const flux=+document.getElementById('s-flux').value;
+  const enrol=+document.getElementById('s-enrol').value/100;
+  const ticket=+document.getElementById('s-ticket').value;
+  const upsell=+document.getElementById('s-upsell').value/100;
+
+  document.getElementById('o-flux').textContent=flux;
+  document.getElementById('o-enrol').textContent=Math.round(enrol*100)+'%';
+  document.getElementById('o-ticket').textContent=ticket+' €';
+  document.getElementById('o-upsell').textContent=Math.round(upsell*100)+'%';
+
+  const passages=flux*22;
+  const enroles=Math.round(passages*enrol);
+  const caBase=passages*ticket;
+  const caUpsell=Math.round(caBase*upsell);
+  const destSMS=Math.round(enroles*0.3);
+  const caSMS=Math.round(destSMS*0.2*ticket);
+  const coutSMS=Math.round(destSMS*0.09);
+  const coutPongo=175;
+  const gainNet=caUpsell+caSMS-coutPongo-coutSMS;
+  const roi=Math.round((gainNet+coutPongo+coutSMS)/coutPongo);
+  const crm6m=enroles*6;
+
+  document.getElementById('r-passages').textContent=fmt(passages);
+  document.getElementById('r-enroles').textContent=fmt(enroles);
+  document.getElementById('r-ca-base').textContent=fmt(caBase)+' €';
+  document.getElementById('r-nouveaux-clients').textContent='+'+fmt(enroles)+' nouveaux contacts/mois';
+  document.getElementById('r-upsell').textContent='+'+fmt(caUpsell)+' €';
+  document.getElementById('r-sms').textContent='+'+fmt(caSMS)+' €';
+  document.getElementById('r-cout-sms').textContent='−'+fmt(coutSMS)+' €';
+  document.getElementById('r-gain-net').textContent='+'+fmt(gainNet)+' €';
+  document.getElementById('r-roi').textContent='×'+roi;
+  document.getElementById('r-crm-6m').textContent=fmt(crm6m);
+}
+['s-flux','s-enrol','s-ticket','s-upsell'].forEach(id=>document.getElementById(id).addEventListener('input',update));
+update();
+</script>
